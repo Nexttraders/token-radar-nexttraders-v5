@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocol board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Token Radar</h1>
+    <p class="tag">Every pre-token protocol worth farming, ranked by what its token could be worth.</p>
+  </div>
+  <div class="chips">
+    <span class="chip" id="chip-date">Snapshot —</span>
+    <span class="chip" id="chip-cover">Watchlist —</span>
+    <span class="chip" id="chip-model">Model —</span>
+  </div>
+</header>
+
+<section class="info">
+  <div class="card">
+    <h2>How to read this radar</h2>
+    <p>DefiLlama snapshot, 14 Nov 2026. <b>Pre-token only</b> (no market cap, no CoinGecko id, no symbol). <b>Implied value</b> estimates launch worth from TVL &times; the multiples live tokens trade at — an estimate, not a price. Live tokens sit on their own tab, never in the ranking. Every row shows its evidence strength and farm cost; open a row for the full plan.</p>
+  </div>
+  <div class="card">
+    <h2>The model</h2>
+    <p class="formula">implied = TVL &times; category multiple &times; growth &times; maturity</p>
+    <p id="model-line">Category multiple: the median market-cap / TVL of live tokens in the same category, shrunk toward the global median. Growth: 7-day TVL change, capped &minus;60 / +120, half weight. Maturity: 0.6 at listing, rising to 1.0 at three years.</p>
+    <p class="mults" id="mults-line"></p>
+  </div>
+</section>
+
+<nav class="controls">
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tab-board" type="button">Pre-token board</button>
+    <button class="tab" id="tab-live" type="button">Live tokens</button>
+  </div>
+  <input id="search" type="search" placeholder="Search name or slug" aria-label="Search protocols">
+  <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+  <label class="watch"><input id="watch-only" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort by">
+    <option value="implied">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="change">Sort: 7-day change</option>
+    <option value="age">Sort: age</option>
+    <option value="name">Sort: name</option>
+  </select>
+  <span class="count" id="count"></span>
+</nav>
+
+<main>
+  <section class="movers card" id="movers">
+    <h2>Biggest movers vs TVL order</h2>
+    <p class="note" id="movers-note"></p>
+    <div class="movers-grid" id="movers-grid"></div>
+  </section>
+  <table id="board">
+    <thead><tr id="head-row"></tr></thead>
+    <tbody id="body-rows"></tbody>
+  </table>
+  <section class="below">
+    <div class="card">
+      <h2>Category multiples</h2>
+      <p class="note">Median market-cap / TVL of live tokens per category, winsorized to 0.005–5 and shrunk in log space toward the global median (prior weight 8). Categories with no live comps are priced at the global median. The live comparables behind each multiple are named; categories with fewer than 3 are flagged as thin evidence.</p>
+      <table id="mult-table">
+        <thead><tr><th>Category</th><th>Live comps</th><th>Raw median</th><th>Multiple used</th><th>Comparables</th></tr></thead>
+        <tbody id="mult-rows"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>What the farm plan is</h2>
+      <p>Every row carries a farm plan: a concrete sequence of actions with an amount, a chain, a cost and a time. The plan follows the protocol's own category (lending, liquidity, vault, real-world asset, bridge, staking, trading, or a general use plan), its own main chain (gas is priced per chain), its own capital tier by TVL ($50–$250) and its own hold window by age (30–60 days). Multi-chain protocols get a second-chain check and a cross-chain risk note; protocols listed less than 90 days ago get a live check before any funding; the largest protocols split the position across two chains. Open any row to see its plan in full.</p>
+      <p>Nothing here is financial advice. A farm position is small on purpose: the position caps the loss, and there is no token yet so no token price can fall. Read the risk step of the plan before the first action.</p>
+      <h2>Model checks (computed from this board)</h2>
+      <p class="note" id="checks-line"></p>
+    </div>
+  </section>
+</main>
+
+<aside id="drawer" aria-label="Protocol detail">
+  <button id="drawer-close" type="button" aria-label="Close detail">&times;</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
